@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-primary: #0D0E12;
+    --bg-primary-light: #1A1C23;
+    --accent: #00BFFF;
+    --accent-secondary: #BF40BF;
+    --accent-success: #39FF14;
+    --accent-danger: #FF073A;
+  }
+  body {
+    @apply text-slate-200 font-sans;
+    background: linear-gradient(-45deg, var(--bg-primary), #0a071a, #1a1a2e, var(--bg-primary));
+    background-size: 400% 400%;
+    animation: aurora 20s ease infinite;
+  }
+}
+
+@layer components {
+    .aurora-background {
+        background: linear-gradient(-45deg, var(--bg-primary), #0a071a, #1a1a2e, var(--bg-primary));
+        background-size: 400% 400%;
+        animation: aurora 20s ease infinite;
+    }
+}
+
+@layer utilities {
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes aurora {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out forwards;
+  }
+  .animate-fade-in-fast {
+    animation: fadeIn 0.15s ease-out forwards;
+  }
+}
